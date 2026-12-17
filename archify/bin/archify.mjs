@@ -50,6 +50,7 @@ async function commandDoctor() {
     ['Core template', 'assets/template.html'],
     ['Example renderer', 'scripts/render-examples.mjs'],
     ['Live preview runtime', 'bin/preview.mjs'],
+    ['Local portal runtime', 'portal/cli.mjs', 'portal/catalog.mjs', 'portal/server.mjs', 'portal/ui.mjs'],
     ['Visual-check runtime',
       'bin/visual-check.mjs', 'bin/visual-check-browser.mjs', 'bin/visual-check-constants.mjs',
       'bin/visual-check-diagnostics.mjs', 'bin/visual-check-failure.mjs', 'bin/visual-check-metrics.mjs',
@@ -249,6 +250,9 @@ async function dispatchCommand(command, args) {
       case 'preview':
         await commandPreview(args);
         break;
+      case 'portal':
+        await (await import('../portal/cli.mjs')).commandPortal(args, { rejectCliArgument, usage });
+        break;
       case 'validate':
         await commandValidate(args);
         break;
@@ -305,7 +309,7 @@ async function dispatchCommand(command, args) {
     }
   } catch (error) {
     if (!error.archifyArgument) throw error;
-    if (['validate', 'deliver', 'finalize', 'inspect', 'patch', 'export-svg', 'pr', 'compare'].includes(command) && args.includes('--json')) {
+    if (['validate', 'deliver', 'finalize', 'inspect', 'patch', 'export-svg', 'pr', 'compare', 'portal'].includes(command) && args.includes('--json')) {
       reportArtifactArgumentFailure(command, error);
     } else {
       fail(error.message);

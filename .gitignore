@@ -12,3 +12,7 @@ node_modules/
 /archify/.validator-check-*/
 __pycache__/
 *.py[cod]
+
+# Ignore build outputs except EGM review artefacts
+/build/*
+!/build/egm_artefacts/
